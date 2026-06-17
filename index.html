@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Obsidian Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>  <canvas id="cosmic"></canvas>
+
+  <div class="nav-progress" aria-hidden="true">
+    <span class="nav-progress-fill" id="navProgressFill"></span>
+  </div>
+
+  <header class="site-nav" id="siteNav" aria-hidden="true">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo" data-nav-scroll>Obsidian</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#story" class="nav-link" data-nav-scroll data-section="story">Story</a>
+        <a href="#capabilities" class="nav-link" data-nav-scroll data-section="capabilities">Capabilities</a>
+        <a href="#work" class="nav-link" data-nav-scroll data-section="work">Work</a>
+        <a href="#impact" class="nav-link" data-nav-scroll data-section="impact">Impact</a>
+        <a href="#contact" class="nav-link" data-nav-scroll data-section="contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-mark">Obsidian</div>
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar" id="preloaderBar"></div>
+    </div>
+    <div class="preloader-pct" id="preloaderPct">0</div>
+  </div>
+
+  <section class="hero" id="hero">
+    <p class="hero-eyebrow" id="eyebrow">
+      <span>Digital Agency</span>
+    </p>
+    <h1 class="hero-title" id="title">
+      <span class="line line-1" data-text="Obsidian"></span>
+      <span class="line line-2" data-text="Studio"></span>
+    </h1>
+    <p class="hero-tagline" id="tagline">
+      <span>Craft for brands built to last — immersive web, motion, and story.</span>
+    </p>
+  </section>
+
+  <div class="hero-enter" id="enterCue">
+    <span class="hero-enter-text">Scroll · move · click to scatter</span>
+    <div class="hero-enter-line"></div>
+  </div>
+
+  <div class="ship-cursor" id="shipCursor" aria-hidden="true">
+    <div class="ship-trail"></div>
+    <svg viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2 L28 34 L16 28 L4 34 Z" fill="url(#shipHull)" stroke="rgba(200,210,240,0.55)" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M16 8 L22 30 L16 26 L10 30 Z" fill="rgba(30,35,55,0.85)"/>
+      <ellipse cx="16" cy="12" rx="2.2" ry="3" fill="rgba(160,200,255,0.75)"/>
+      <path d="M6 32 L10 30 L10 34 Z" fill="rgba(180,190,220,0.35)"/>
+      <path d="M26 32 L22 30 L22 34 Z" fill="rgba(180,190,220,0.35)"/>
+      <defs>
+        <linearGradient id="shipHull" x1="16" y1="2" x2="16" y2="34" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#c8d0e8"/>
+          <stop offset="0.45" stop-color="#8898b8"/>
+          <stop offset="1" stop-color="#4a5570"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <main class="site" id="site">
+    <div class="hero-descent" id="heroDescent" aria-label="Descent into the studio"></div>
+
+    <section class="chapter story" id="story">
+      <div class="story-pin">
+        <div class="story-world" aria-hidden="true">
+          <div class="story-world-sky">
+            <div class="story-world-orb story-world-orb--pages"></div>
+            <div class="story-world-orb story-world-orb--worlds"></div>
+            <div class="story-world-orb story-world-orb--converge"></div>
+          </div>
+          <p class="story-world-word" data-world="pages">Pages<span class="story-world-strike" aria-hidden="true"></span></p>
+          <p class="story-world-word" data-world="worlds">Worlds</p>
+          <p class="story-world-word story-world-word--trio" data-world="motion">Motion</p>
+          <p class="story-world-word story-world-word--trio" data-world="physics">Physics</p>
+          <p class="story-world-word story-world-word--trio" data-world="story">Story</p>
+        </div>
+        <div class="story-frame">
+          <div class="story-accent" aria-hidden="true"></div>
+          <div class="story-panel">
+            <p class="chapter-label story-label">Philosophy</p>
+            <p class="story-kicker">How we think</p>
+            <div class="story-lines">
+              <p class="story-line"><span>We don't build pages.</span></p>
+              <p class="story-line"><span>We craft worlds.</span></p>
+              <p class="story-line"><span>Where motion, physics, and story converge.</span></p>
+            </div>
+            <div class="story-progress">
+              <div class="story-dot"><span class="story-dot-fill"></span></div>
+              <div class="story-dot"><span class="story-dot-fill"></span></div>
+              <div class="story-dot"><span class="story-dot-fill"></span></div>
+            </div>
+            <p class="story-hint">Scroll to unfold<span class="story-hint-line" aria-hidden="true"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="jump-line" data-jump data-from="story" data-to="capabilities" aria-hidden="true">
+      <span class="jump-line-glow"></span>
+      <span class="jump-line-node jump-line-node--top"></span>
+      <span class="jump-line-node jump-line-node--bottom"></span>
+    </div>
+
+    <section class="chapter capabilities-chapter" id="capabilities">
+      <div class="chapter-inner capabilities-intro">
+        <p class="chapter-label reveal-up">Capabilities</p>
+        <h2 class="chapter-title reveal-up">Engineered for wonder</h2>
+        <p class="chapter-body reveal-up">Immersive experiences with real physics, deliberate motion, and glass-clear storytelling — the kind of craft you feel before you read a single word.</p>
+      </div>
+
+      <div class="cap-engine" id="capEngine" aria-label="Capabilities power engine"></div>
+
+      <ul class="capabilities-fallback" aria-label="Capabilities overview">
+        <li>Immersive Web — WebGL · Three.js</li>
+        <li>Motion & Physics — GSAP · ScrollTrigger</li>
+        <li>Visual Effects — Post FX · Design</li>
+        <li>Brand Story — Strategy · Copy</li>
+      </ul>
+    </section>
+
+    <div class="jump-line" data-jump data-from="capabilities" data-to="work" aria-hidden="true">
+      <span class="jump-line-glow"></span>
+      <span class="jump-line-node jump-line-node--top"></span>
+      <span class="jump-line-node jump-line-node--bottom"></span>
+    </div>
+
+    <section class="chapter work-chapter" id="work">
+      <div class="chapter-inner work-chapter-intro">
+        <p class="chapter-label reveal-up">Selected work</p>
+        <h2 class="chapter-title reveal-up">Projects that move</h2>
+        <p class="chapter-body reveal-up">Featured launches where story, motion, and craft aligned into something unforgettable.</p>
+      </div>
+
+      <div class="work-cinema" id="workCinema" aria-label="Featured project showcase"></div>
+    </section>
+
+    <div class="jump-line" data-jump data-from="work" data-to="impact" aria-hidden="true">
+      <span class="jump-line-glow"></span>
+      <span class="jump-line-node jump-line-node--top"></span>
+      <span class="jump-line-node jump-line-node--bottom"></span>
+    </div>
+
+    <section class="chapter impact-chapter" id="impact">
+      <div class="chapter-inner impact-intro">
+        <p class="chapter-label reveal-up">Impact</p>
+        <h2 class="chapter-title reveal-up">Numbers with weight</h2>
+      </div>
+
+      <div class="impact-monument" id="impactMonument" aria-label="Impact statistics showcase"></div>
+    </section>
+
+    <div class="jump-line" data-jump data-from="impact" data-to="contact" aria-hidden="true">
+      <span class="jump-line-glow"></span>
+      <span class="jump-line-node jump-line-node--top"></span>
+      <span class="jump-line-node jump-line-node--bottom"></span>
+    </div>
+
+    <section class="chapter contact-chapter" id="contact">
+      <div class="contact-gateway" id="contactGateway" aria-label="Contact launchpad"></div>
+
+      <div class="chapter-inner contact-form-wrap">
+        <div class="cta-panel" id="contactPanel">
+          <div class="cta-panel-grid">
+            <div class="cta-intro">
+              <h3 class="cta-title">Ready to build something lasting?</h3>
+              <p class="cta-body">Tell us about your brand. We'll shape an immersive experience that earns every scroll.</p>
+              <div class="cta-points">
+                <span class="cta-point">Reply within 48 hours</span>
+                <span class="cta-point">Strategy call included</span>
+                <span class="cta-point">hello@obsidian.studio</span>
+              </div>
+            </div>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="contact-row">
+                <div class="contact-field" data-field="name">
+                  <label for="contactName">Name</label>
+                  <input id="contactName" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+                  <span class="contact-error"></span>
+                </div>
+                <div class="contact-field" data-field="email">
+                  <label for="contactEmail">Email</label>
+                  <input id="contactEmail" name="email" type="email" placeholder="you@brand.com" autocomplete="email" required />
+                  <span class="contact-error"></span>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-field" data-field="company">
+                  <label for="contactCompany">Company</label>
+                  <input id="contactCompany" name="company" type="text" placeholder="Optional" autocomplete="organization" />
+                  <span class="contact-error"></span>
+                </div>
+                <div class="contact-field" data-field="type">
+                  <label for="contactType">Project type</label>
+                  <select id="contactType" name="type">
+                    <option value="Immersive Web">Immersive Web</option>
+                    <option value="Rebrand">Rebrand</option>
+                    <option value="Platform / SaaS">Platform / SaaS</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="contact-error"></span>
+                </div>
+              </div>
+              <div class="contact-field" data-field="message">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" name="message" placeholder="What are you building? Timeline, goals, anything that helps." required></textarea>
+                <span class="contact-error"></span>
+              </div>
+              <button class="contact-submit" type="submit">Send inquiry →</button>
+            </form>
+          </div>
+          <div class="contact-success" id="contactSuccess" aria-live="polite">
+            <div class="contact-success-icon">✓</div>
+            <h4 class="contact-success-title">Inquiry ready</h4>
+            <p class="contact-success-body">Your email client should open with the message pre-filled. We'll reply within 48 hours.</p>
+            <button class="contact-success-reset" type="button" id="contactReset">Send another →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">Obsidian Studio · Craft for brands built to last</footer>
+  </main>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

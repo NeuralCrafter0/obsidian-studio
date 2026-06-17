@@ -1,0 +1,271 @@
+/* ── Phase 6: Mobile polish ── */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+.work-card[data-case-id],
+.nav-link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-nav {
+  padding-top: max(0.65rem, env(safe-area-inset-top));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.hero-enter {
+  bottom: max(2.5rem, calc(1.25rem + env(safe-area-inset-bottom)));
+}
+
+.site-footer {
+  padding-bottom: max(4rem, calc(2rem + env(safe-area-inset-bottom)));
+}
+
+/* Touch / coarse pointer */
+@media (hover: none), (pointer: coarse) {
+  body.cursor-ship,
+  body.cursor-ship #cosmic {
+    cursor: auto;
+  }
+
+  .ship-cursor {
+    display: none !important;
+  }
+
+  .glass-card,
+  .work-card {
+    transform: translateY(var(--lift, 0px)) !important;
+  }
+
+  .glass-card:hover,
+  .work-card:hover {
+    box-shadow: inherit;
+  }
+}
+
+@media (max-width: 900px) {
+  .chapter {
+    padding: clamp(3.5rem, 11vh, 5.5rem) clamp(1.15rem, 4vw, 1.75rem);
+  }
+
+  .chapter-title {
+    max-width: none;
+    font-size: clamp(1.9rem, 7.5vw, 2.75rem);
+  }
+
+  .chapter-body {
+    max-width: none;
+  }
+
+  .story {
+    min-height: 185vh;
+  }
+
+  .story-frame {
+    padding: 1.65rem 1.25rem 1.85rem;
+    border-radius: 24px;
+  }
+
+  .story-lines {
+    min-height: clamp(6.5rem, 20vh, 8rem);
+  }
+
+  .story-line {
+    font-size: clamp(1.45rem, 6.2vw, 2.2rem);
+    line-height: 1.2;
+  }
+
+  .story-kicker {
+    margin-bottom: 1.35rem;
+  }
+
+  .cards-grid,
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .glass-card {
+    min-height: auto;
+  }
+
+  .card-content {
+    padding: 1.4rem 1.45rem 1.35rem;
+  }
+
+  .card-viz {
+    min-height: 84px;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .work-card-body {
+    padding: 1.5rem 1.5rem 1.65rem;
+  }
+
+  .work-card-footer {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .work-card-cta {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cta-panel {
+    padding: 1.5rem 1.25rem;
+    border-radius: 24px;
+  }
+
+  .contact-field input,
+  .contact-field select,
+  .contact-field textarea {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .contact-submit {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  .case-panel {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .case-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 13.5vw, 4.25rem);
+  }
+
+  .hero-eyebrow {
+    letter-spacing: 0.2em;
+    font-size: 0.56rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .hero-tagline {
+    margin-top: 1.5rem;
+    font-size: 0.84rem;
+    padding: 0 0.25rem;
+  }
+
+  .hero-enter-text {
+    letter-spacing: 0.16em;
+    font-size: 0.52rem;
+  }
+
+  .hero-enter-line {
+    height: 36px;
+  }
+
+  .jump-line {
+    height: 56px;
+  }
+
+  .nav-inner {
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+  }
+
+  .nav-logo {
+    font-size: 0.98rem;
+  }
+
+  .nav-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(2.45rem, 12vw, 3.6rem);
+  }
+
+  .story-pin {
+    padding: 1rem;
+  }
+
+  .story-frame {
+    border-radius: 20px;
+  }
+
+  .story-progress {
+    margin-top: 1.75rem;
+  }
+
+  .story-hint {
+    margin-top: 1.15rem;
+  }
+
+  .stat-glass {
+    padding: 1.1rem 0.75rem;
+  }
+
+  .stat-num {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+
+  .work-card-visual {
+    height: 148px;
+  }
+
+  .work-visual-index {
+    font-size: 2.6rem;
+  }
+
+  .work-visual-mock {
+    left: 1rem;
+    top: 1rem;
+    width: calc(100% - 4.5rem);
+  }
+
+  .case-panel-body {
+    padding: 1.5rem 1.35rem 2rem;
+  }
+
+  .case-beat {
+    padding: 0.95rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .work-card-visual,
+  .glass-card .card-orb,
+  .work-visual-mock,
+  .card-viz::before {
+    animation: none !important;
+  }
+}

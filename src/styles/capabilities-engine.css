@@ -1,0 +1,344 @@
+/* ── Capabilities Engine: orbital power core ── */
+
+.cap-engine {
+  display: block;
+  margin: 2.5rem 0 0;
+}
+
+.capabilities-chapter.is-engine .capabilities-intro {
+  opacity: 0.38;
+  transform: translateY(-10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.cap-engine-pin {
+  height: 520vh;
+  position: relative;
+}
+
+.cap-engine-stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+}
+
+.cap-engine-hud {
+  position: absolute;
+  top: clamp(1.25rem, 3vh, 2rem);
+  left: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.5rem, 4vw, 3rem);
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cap-engine-counter,
+.cap-engine-hint {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.45);
+}
+
+.cap-engine-arena {
+  position: relative;
+  width: min(520px, 88vw);
+  height: min(520px, 88vw);
+  flex-shrink: 0;
+}
+
+.cap-engine-web {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cap-engine-orbit-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+  stroke-dasharray: 6 10;
+  opacity: 0;
+}
+
+.cap-engine-beam {
+  stroke: rgba(168, 180, 212, 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(140, 180, 255, 0.45));
+}
+
+.cap-engine-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(100, 140, 220, 0.15) 45%, rgba(4, 4, 10, 0.4) 100%);
+  border: 1px solid rgba(200, 220, 255, 0.25);
+  box-shadow: 0 0 40px rgba(120, 160, 255, 0.25);
+  z-index: 3;
+}
+
+.cap-engine-core-glow {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 170, 255, 0.45) 0%, transparent 68%);
+  opacity: 0;
+  z-index: -1;
+}
+
+.cap-engine-core-label {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-size: 0.48rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.7);
+}
+
+.cap-engine-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.cap-engine-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--tone) 15%, transparent);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.cap-engine-node--sapphire { transform: translate(-50%, calc(-50% - 148px)); }
+.cap-engine-node--copper { transform: translate(calc(-50% + 148px), -50%); }
+.cap-engine-node--rose { transform: translate(-50%, calc(-50% + 148px)); }
+.cap-engine-node--sage { transform: translate(calc(-50% - 148px), -50%); }
+
+.cap-engine-node.is-live {
+  border-color: color-mix(in srgb, var(--tone) 65%, #fff);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.cap-engine-node-icon {
+  font-size: 1.1rem;
+  color: color-mix(in srgb, var(--tone) 50%, #fff);
+}
+
+.cap-engine-node-label {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-size: 0.38rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.45);
+}
+
+.cap-engine-panels {
+  position: absolute;
+  bottom: clamp(4.5rem, 12vh, 6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, 92vw);
+  z-index: 5;
+  min-height: 140px;
+}
+
+.cap-engine-panel {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.cap-engine-panel.is-active {
+  visibility: visible;
+}
+
+.cap-engine-panel-icon {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: color-mix(in srgb, var(--tone) 55%, #fff);
+  text-shadow: 0 0 24px color-mix(in srgb, var(--tone) 40%, transparent);
+}
+
+.cap-engine-panel-title {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.05;
+  margin-bottom: 0.65rem;
+  color: #f4f2ef;
+}
+
+.cap-engine-panel-desc {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-size: clamp(0.82rem, 1.3vw, 0.92rem);
+  line-height: 1.6;
+  color: rgba(244, 242, 239, 0.65);
+  max-width: 42ch;
+  margin: 0 auto 0.75rem;
+}
+
+.cap-engine-panel-chip {
+  display: inline-block;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--tone) 14%, rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+  color: color-mix(in srgb, var(--tone) 30%, #fff);
+}
+
+.cap-engine-finale {
+  position: absolute;
+  bottom: clamp(5rem, 14vh, 7rem);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 5;
+  width: min(640px, 92vw);
+}
+
+.cap-engine-finale-title {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  color: #f4f2ef;
+  text-shadow: 0 0 60px rgba(160, 190, 255, 0.35);
+  margin-bottom: 0.5rem;
+}
+
+.cap-engine-finale-sub {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.5);
+}
+
+.capabilities-chapter.is-engine-finale .cap-engine-panels {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cap-engine-progress {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.55rem;
+  z-index: 6;
+}
+
+.cap-engine-dot {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.35s ease, transform 0.35s ease;
+}
+
+.cap-engine-dot.is-active {
+  background: color-mix(in srgb, var(--tone, #a8b4d4) 65%, #fff);
+  transform: scaleX(1.2);
+}
+
+.capabilities-fallback {
+  display: none;
+  list-style: none;
+  max-width: 1120px;
+  margin: 2rem auto 0;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.capabilities-fallback li {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 242, 239, 0.62);
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Mobile: compact pinned engine */
+.cap-engine--compact .cap-engine-pin {
+  height: 400vh;
+}
+
+.cap-engine--compact .cap-engine-hud {
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+}
+
+.cap-engine--compact .cap-engine-arena {
+  width: min(92vw, 340px);
+  height: min(92vw, 340px);
+}
+
+.cap-engine--compact .cap-engine-panel {
+  width: min(92vw, 360px);
+  padding: 1.25rem;
+}
+
+.cap-engine--compact .cap-engine-panel-title {
+  font-size: 1.35rem;
+}
+
+.cap-engine--compact .cap-engine-finale-title {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-engine {
+    display: none;
+  }
+
+  .capabilities-fallback {
+    display: flex;
+  }
+}

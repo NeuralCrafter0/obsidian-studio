@@ -1,0 +1,298 @@
+/* ── Contact Gateway: pinned launchpad finale ── */
+
+.contact-gateway {
+  display: block;
+  margin: 0;
+}
+
+.contact-form-wrap {
+  margin-top: 0;
+}
+
+.contact-chapter.is-gateway .contact-form-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-chapter.is-gateway-done .cta-intro {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .contact-chapter.is-gateway-done .cta-panel-grid {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .contact-chapter.is-gateway-done .cta-panel {
+    margin-top: 1.5rem;
+  }
+}
+
+.contact-gateway-pin {
+  height: 420vh;
+  position: relative;
+}
+
+.contact-gateway--compact .contact-gateway-pin {
+  height: 260vh;
+}
+
+.contact-gateway-stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.contact-gateway-hud {
+  position: absolute;
+  top: clamp(1.25rem, 3vh, 2rem);
+  left: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.5rem, 4vw, 3rem);
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.contact-gateway-counter,
+.contact-gateway-hint {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.45);
+}
+
+.contact-gateway-dock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+}
+
+.contact-gateway-dock-glow {
+  position: absolute;
+  width: 58vmax;
+  height: 58vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 160, 255, 0.2) 0%,
+    rgba(122, 102, 204, 0.1) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.contact-gateway-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 160, 255, 0.2);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.contact-gateway-ring--outer {
+  width: 72vmax;
+  height: 72vmax;
+}
+
+.contact-gateway-ring--mid {
+  width: 52vmax;
+  height: 52vmax;
+  border-color: rgba(168, 140, 255, 0.24);
+}
+
+.contact-gateway-ring--inner {
+  width: 34vmax;
+  height: 34vmax;
+  border-color: rgba(154, 184, 255, 0.28);
+  box-shadow: 0 0 40px rgba(122, 102, 204, 0.12);
+}
+
+.contact-gateway-arms {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+}
+
+.contact-gateway-arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  height: 3px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--tone), transparent);
+  opacity: 0.2;
+  border-radius: 2px;
+  will-change: transform, opacity;
+}
+
+.contact-gateway-arm[data-arm="0"] { transform: translate(0, -50%) rotate(-30deg); }
+.contact-gateway-arm[data-arm="1"] { transform: translate(0, -50%) rotate(90deg); }
+.contact-gateway-arm[data-arm="2"] { transform: translate(0, -50%) rotate(210deg); }
+
+.contact-gateway-arm.is-live {
+  opacity: 1;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--tone) 50%, transparent);
+}
+
+.contact-gateway-core {
+  position: absolute;
+  width: 14vmax;
+  height: 14vmax;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 160, 255, 0.35);
+  background: rgba(122, 102, 204, 0.08);
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+}
+
+.contact-gateway-core-pulse {
+  width: 55%;
+  height: 55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 160, 255, 0.7), rgba(122, 102, 204, 0.2));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.contact-gateway-beats {
+  position: relative;
+  z-index: 4;
+  width: min(900px, 100%);
+  height: min(58vh, 480px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.contact-gateway-beat {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.contact-gateway-word {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(4rem, 17vw, 13rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: rgba(244, 242, 239, 0.94);
+  text-shadow: 0 0 50px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.contact-gateway-beat--build .contact-gateway-word {
+  font-style: italic;
+  color: color-mix(in srgb, var(--tone) 50%, rgba(244, 242, 239, 0.95));
+}
+
+.contact-gateway-beat--launch .contact-gateway-word {
+  background: linear-gradient(160deg, #f4f2ef 15%, var(--tone) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contact-gateway-point {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.55);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 160, 255, 0.2);
+  background: rgba(122, 102, 204, 0.08);
+}
+
+.contact-gateway-release {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.contact-gateway-release-title {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+.contact-gateway-release-sub {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.48);
+}
+
+.contact-gateway-release-line {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, #c8a0ff, transparent);
+  opacity: 0.75;
+}
+
+.contact-gateway-progress {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.contact-gateway-dot {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.35s ease, transform 0.35s ease;
+}
+
+.contact-gateway-dot.is-active {
+  background: color-mix(in srgb, var(--tone, #c8a0ff) 65%, #fff);
+  transform: scaleX(1.2);
+}
+
+.contact-gateway--compact .contact-gateway-dock {
+  opacity: 0.6;
+}
+
+.contact-gateway--compact .contact-gateway-word {
+  font-size: clamp(3.2rem, 13vw, 6.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-gateway {
+    display: none;
+  }
+}

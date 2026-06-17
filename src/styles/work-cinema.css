@@ -1,0 +1,446 @@
+/* ── Work Theater: fullscreen project showcase ── */
+
+.work-cinema {
+  display: block;
+  margin: 2rem 0 0;
+}
+
+.work-cinema--meridian,
+.work-cinema--meridian.work-cinema-slide { --tone: #5f8fd4; --tone-mid: rgba(95, 143, 212, 0.32); --tone-glow: rgba(95, 143, 212, 0.45); --sky: rgba(95, 143, 212, 0.28); }
+.work-cinema--eclat,
+.work-cinema--eclat.work-cinema-slide { --tone: #c47da8; --tone-mid: rgba(196, 125, 168, 0.3); --tone-glow: rgba(196, 125, 168, 0.42); --sky: rgba(196, 125, 168, 0.26); }
+.work-cinema--orbit,
+.work-cinema--orbit.work-cinema-slide { --tone: #5aada8; --tone-mid: rgba(90, 173, 168, 0.3); --tone-glow: rgba(90, 173, 168, 0.42); --sky: rgba(90, 173, 168, 0.26); }
+
+.work-cinema-pin {
+  height: 480vh;
+  position: relative;
+}
+
+.work-cinema--compact .work-cinema-pin {
+  height: 360vh;
+}
+
+.work-cinema-stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.work-chapter.is-cinema .work-chapter-intro {
+  opacity: 0.35;
+  transform: translateY(-12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.work-cinema-hud {
+  position: absolute;
+  top: clamp(1.25rem, 3vh, 2rem);
+  left: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.5rem, 4vw, 3rem);
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.work-cinema-counter,
+.work-cinema-hint {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.45);
+}
+
+.work-cinema-slides {
+  position: relative;
+  width: min(1280px, 100%);
+  height: min(84vh, 760px);
+}
+
+.work-cinema-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.work-cinema-sky {
+  position: absolute;
+  width: 140vmax;
+  height: 140vmax;
+  top: 42%;
+  left: 36%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sky, rgba(95, 143, 212, 0.28)) 0%, transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.work-cinema-spotlight {
+  position: absolute;
+  width: min(58vw, 520px);
+  height: min(70vh, 620px);
+  top: 50%;
+  left: 38%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--tone-glow) 35%, transparent) 0%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.work-cinema-giant {
+  position: absolute;
+  top: 50%;
+  left: 34%;
+  transform: translate(-50%, -50%);
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(5rem, 20vw, 16rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--tone) 18%, rgba(255, 255, 255, 0.04));
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.work-cinema-stage-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.72fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.work-cinema-device-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.work-cinema-device {
+  position: relative;
+  width: min(72vw, 760px);
+  will-change: transform, opacity;
+}
+
+.work-cinema-device-plate {
+  position: absolute;
+  inset: 12% -8% -10%;
+  border-radius: 28px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 12%, rgba(255, 255, 255, 0.03)), transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, rgba(255, 255, 255, 0.06));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.work-cinema-frame-wrap {
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.work-cinema-frame-wrap .proj-frame {
+  transform: none;
+  border-radius: 18px;
+  box-shadow:
+    0 48px 120px rgba(0, 0, 0, 0.58),
+    0 0 80px color-mix(in srgb, var(--tone) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.work-cinema-frame-wrap .proj-frame--panel .proj-frame-screen {
+  min-height: 240px;
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.work-cinema-frame-wrap .proj-meridian-headline {
+  font-size: 1.05rem;
+}
+
+.work-cinema-frame-wrap .proj-meridian-chart--lg {
+  height: 88px;
+}
+
+.work-cinema-frame-wrap .proj-eclat-hero-img {
+  min-height: 110px;
+}
+
+.work-cinema-frame-wrap .proj-orbit-viz--lg {
+  min-height: 100px;
+}
+
+.work-cinema-gallery {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  width: 100%;
+  max-width: 520px;
+  will-change: transform, opacity;
+}
+
+.work-cinema-thumb {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  will-change: transform, opacity;
+}
+
+.work-cinema-thumb-visual {
+  width: 100%;
+  aspect-ratio: 1.35;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, rgba(255, 255, 255, 0.08));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.work-cinema-thumb-visual .proj-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+.work-cinema-thumb figcaption {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.48rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.42);
+  text-align: center;
+}
+
+.work-cinema-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  will-change: transform, opacity;
+}
+
+.work-cinema-index {
+  font-family: "Instrument Serif", serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--tone) 35%, rgba(255, 255, 255, 0.2));
+}
+
+.work-cinema-tag {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tone) 45%, #fff);
+}
+
+.work-cinema-title {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #f4f2ef;
+}
+
+.work-cinema-summary {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: clamp(0.84rem, 1.1vw, 0.95rem);
+  line-height: 1.65;
+  color: rgba(244, 242, 239, 0.68);
+}
+
+.work-cinema-highlight {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--tone-mid), rgba(255, 255, 255, 0.02));
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+  width: fit-content;
+}
+
+.work-cinema-highlight-val {
+  font-family: "Instrument Serif", serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: #f4f2ef;
+}
+
+.work-cinema-highlight-lbl {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.55);
+}
+
+.work-cinema-cta {
+  margin-top: 0.35rem;
+  width: fit-content;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tone) 42%, rgba(255, 255, 255, 0.15));
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f2ef;
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.work-cinema-cta:hover {
+  background: color-mix(in srgb, var(--tone) 18%, rgba(255, 255, 255, 0.06));
+  border-color: color-mix(in srgb, var(--tone) 58%, #fff);
+  transform: translateX(4px);
+}
+
+.work-cinema-progress {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.65rem;
+  z-index: 8;
+}
+
+.work-cinema-dot {
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.work-cinema-dot.is-active {
+  background: color-mix(in srgb, var(--tone, #a8b4d4) 70%, #fff);
+  transform: scaleX(1.18);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tone, #a8b4d4) 50%, transparent);
+}
+
+/* Mobile compact theater */
+.work-cinema--compact .work-cinema-hud {
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+}
+
+.work-cinema--compact .work-cinema-slides {
+  height: auto;
+  min-height: min(88vh, 720px);
+}
+
+.work-cinema--compact .work-cinema-stage-grid {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-content: center;
+  padding-top: 2.5rem;
+}
+
+.work-cinema--compact .work-cinema-giant {
+  font-size: clamp(4rem, 28vw, 7rem);
+  top: 18%;
+  left: 50%;
+}
+
+.work-cinema--compact .work-cinema-sky {
+  top: 30%;
+  left: 50%;
+}
+
+.work-cinema--compact .work-cinema-spotlight {
+  left: 50%;
+  width: 90vw;
+  height: 50vh;
+}
+
+.work-cinema--compact .work-cinema-device {
+  width: 100%;
+}
+
+.work-cinema--compact .work-cinema-frame-wrap .proj-frame--panel .proj-frame-screen {
+  min-height: 200px;
+}
+
+.work-cinema--compact .work-cinema-gallery {
+  max-width: 100%;
+}
+
+.work-cinema--compact .work-cinema-info {
+  padding: 1.15rem;
+}
+
+.work-cinema--compact .work-cinema-title {
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+}
+
+@media (max-width: 900px) {
+  .work-cinema-stage-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-top: 2.5rem;
+  }
+
+  .work-cinema-giant {
+    font-size: clamp(4rem, 28vw, 7rem);
+    top: 16%;
+    left: 50%;
+  }
+
+  .work-cinema-sky {
+    left: 50%;
+  }
+
+  .work-cinema-spotlight {
+    left: 50%;
+  }
+
+  .work-cinema-device {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-cinema {
+    display: none;
+  }
+}

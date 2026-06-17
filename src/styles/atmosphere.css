@@ -1,0 +1,93 @@
+.jump-line {
+  position: relative;
+  width: 1px;
+  height: clamp(64px, 10vh, 96px);
+  margin: 0 auto;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(168, 180, 212, 0.15) 18%,
+    var(--jump-accent, var(--accent)) 50%,
+    rgba(168, 180, 212, 0.15) 82%,
+    transparent 100%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.jump-line-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 72%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    var(--jump-glow, rgba(100, 140, 220, 0.22)) 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.jump-line-node {
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--jump-accent, var(--accent));
+  box-shadow: 0 0 10px var(--jump-glow, rgba(120, 160, 255, 0.5));
+  opacity: 0;
+}
+
+.jump-line-node--top {
+  top: 12%;
+}
+
+.jump-line-node--bottom {
+  bottom: 12%;
+}
+
+body[data-section="story"] {
+  --jump-accent: rgba(138, 156, 184, 0.85);
+  --jump-glow: rgba(138, 156, 184, 0.28);
+}
+
+body[data-section="capabilities"] {
+  --jump-accent: rgba(61, 143, 212, 0.9);
+  --jump-glow: rgba(61, 143, 212, 0.32);
+}
+
+body[data-section="work"] {
+  --jump-accent: rgba(196, 122, 90, 0.9);
+  --jump-glow: rgba(196, 122, 90, 0.3);
+}
+
+body[data-section="impact"] {
+  --jump-accent: rgba(90, 154, 114, 0.9);
+  --jump-glow: rgba(90, 154, 114, 0.28);
+}
+
+body[data-section="contact"] {
+  --jump-accent: rgba(122, 102, 204, 0.9);
+  --jump-glow: rgba(122, 102, 204, 0.32);
+}
+
+.chapter-inner,
+.story-frame {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jump-line,
+  .jump-line-glow,
+  .jump-line-node,
+  .chapter-inner,
+  .story-frame {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

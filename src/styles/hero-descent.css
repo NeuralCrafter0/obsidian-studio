@@ -1,0 +1,274 @@
+/* ── Hero Descent: pinned wormhole entry ── */
+
+.hero-descent {
+  display: block;
+  position: relative;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hero-descent-pin {
+  height: 480vh;
+  position: relative;
+}
+
+.hero-descent--compact .hero-descent-pin {
+  height: 220vh;
+}
+
+.hero-descent-stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-descent-hud {
+  position: absolute;
+  top: clamp(1.25rem, 3vh, 2rem);
+  left: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.5rem, 4vw, 3rem);
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hero-descent-counter,
+.hero-descent-hint {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.45);
+}
+
+.hero-descent-portal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+}
+
+.hero-descent-portal-glow {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(136, 102, 255, 0.22) 0%,
+    rgba(90, 111, 212, 0.12) 35%,
+    transparent 68%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-descent-vortex {
+  position: absolute;
+  width: 18vmax;
+  height: 18vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 160, 255, 0.55) 0%,
+    rgba(104, 130, 220, 0.25) 42%,
+    transparent 72%
+  );
+  box-shadow: 0 0 80px rgba(136, 102, 255, 0.35);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-descent-rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hero-descent-ring {
+  position: absolute;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: 50%;
+  border: 1px solid rgba(168, 180, 212, 0.18);
+  box-shadow:
+    0 0 24px rgba(136, 102, 255, 0.08),
+    inset 0 0 40px rgba(90, 111, 212, 0.06);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-descent-ring[data-ring="1"] { border-color: rgba(138, 180, 255, 0.22); }
+.hero-descent-ring[data-ring="2"] { border-color: rgba(168, 140, 255, 0.24); }
+.hero-descent-ring[data-ring="3"] { border-color: rgba(200, 160, 255, 0.2); }
+.hero-descent-ring[data-ring="4"] { border-color: rgba(168, 180, 212, 0.16); }
+.hero-descent-ring[data-ring="5"] { border-color: rgba(136, 102, 255, 0.14); }
+
+.hero-descent-streaks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hero-descent-streak-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotate(var(--streak-angle));
+  opacity: 0;
+  will-change: opacity;
+}
+
+.hero-descent-streak {
+  width: 42vmax;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 160, 255, 0.5) 0%,
+    rgba(138, 180, 255, 0.2) 35%,
+    transparent 100%
+  );
+  will-change: transform;
+}
+
+.hero-descent-words {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: min(52vh, 420px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-descent-word {
+  position: absolute;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(4.5rem, 18vw, 14rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: rgba(244, 242, 239, 0.92);
+  text-shadow: 0 0 60px color-mix(in srgb, var(--tone) 40%, transparent);
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.hero-descent-word--through {
+  font-style: italic;
+  color: color-mix(in srgb, var(--tone) 55%, rgba(244, 242, 239, 0.95));
+}
+
+.hero-descent-word--wonder {
+  font-size: clamp(5rem, 20vw, 15rem);
+  background: linear-gradient(165deg, #f4f2ef 20%, var(--tone) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-descent-release {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.hero-descent-release-title {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: rgba(244, 242, 239, 0.95);
+}
+
+.hero-descent-release-sub {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.5);
+}
+
+.hero-descent-release-line {
+  display: block;
+  width: 1px;
+  height: 56px;
+  margin-top: 0.5rem;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  opacity: 0.7;
+  transform-origin: top center;
+}
+
+.hero-descent-progress {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hero-descent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(244, 242, 239, 0.2);
+  transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.hero-descent-dot.is-active {
+  background: var(--tone, #a8b4d4);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tone, #a8b4d4) 55%, transparent);
+  transform: scale(1.35);
+}
+
+body.is-descent .hero {
+  z-index: 12;
+}
+
+body.is-descent-release .site-nav {
+  opacity: 0.6;
+}
+
+.hero-descent--compact .hero-descent-portal {
+  opacity: 0.55;
+}
+
+.hero-descent--compact .hero-descent-word {
+  font-size: clamp(3.5rem, 14vw, 7rem);
+}
+
+@media (max-width: 900px) {
+  .hero-descent-ring {
+    border-width: 0.75px;
+  }
+
+  .hero-descent-streak {
+    width: 32vmax;
+  }
+}

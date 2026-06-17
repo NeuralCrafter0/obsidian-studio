@@ -1,0 +1,218 @@
+/* ── Impact Monument: pinned full-viewport stats ── */
+
+.impact-monument {
+  display: block;
+  margin: 2.5rem 0 0;
+}
+
+
+
+.impact-chapter.is-monument .impact-intro {
+  opacity: 0.4;
+  transform: translateY(-10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.impact-monument-pin {
+  height: 420vh;
+  position: relative;
+}
+
+.impact-monument-stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+}
+
+.impact-monument-hud {
+  position: absolute;
+  top: clamp(1.25rem, 3vh, 2rem);
+  left: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.5rem, 4vw, 3rem);
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.impact-monument-counter,
+.impact-monument-hint {
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 239, 0.45);
+}
+
+.impact-monument-slides {
+  position: relative;
+  width: min(900px, 100%);
+  height: min(70vh, 560px);
+}
+
+.impact-monument-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.impact-monument-sky {
+  position: absolute;
+  width: 130vmax;
+  height: 130vmax;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tone) 55%, transparent) 0%, transparent 62%);
+  will-change: opacity;
+}
+
+.impact-monument-ring {
+  position: absolute;
+  width: min(72vw, 520px);
+  height: min(72vw, 520px);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, rgba(255, 255, 255, 0.12));
+  opacity: 0;
+  box-shadow:
+    0 0 60px color-mix(in srgb, var(--tone) 25%, transparent),
+    inset 0 0 40px color-mix(in srgb, var(--tone) 8%, transparent);
+  will-change: opacity, transform;
+}
+
+.impact-monument-ring::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--tone) 30%, transparent);
+  opacity: 0.6;
+}
+
+.impact-monument-core {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.impact-monument-num {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(7rem, 28vw, 16rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #f4f2ef;
+  text-shadow: 0 0 80px color-mix(in srgb, var(--tone) 50%, transparent);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.05em;
+}
+
+.impact-monument-suffix {
+  font-size: 0.42em;
+  margin-top: 0.12em;
+  color: color-mix(in srgb, var(--tone) 40%, #fff);
+}
+
+.impact-monument-label {
+  margin-top: 1.25rem;
+  font-family: var(--font-google);
+  font-weight: 900;
+  font-variation-settings: "wght" 900;
+  font-size: clamp(0.62rem, 1.2vw, 0.72rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tone) 35%, rgba(244, 242, 239, 0.75));
+}
+
+.impact-monument-progress {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.6rem;
+  z-index: 4;
+}
+
+.impact-monument-dot {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.impact-monument-dot.is-active {
+  background: color-mix(in srgb, var(--tone, #a8b4d4) 65%, #fff);
+  transform: scaleX(1.2);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tone, #a8b4d4) 40%, transparent);
+}
+
+.impact-monument-slide--projects { --tone: #6ec49a; }
+.impact-monument-slide--awards { --tone: #e8c86a; }
+.impact-monument-slide--years { --tone: #8ab4ff; }
+.impact-monument-slide--craft { --tone: #c8a0ff; }
+
+/* Mobile: stacked */
+.impact-monument--stacked .impact-monument-pin {
+  height: auto;
+}
+
+.impact-monument--stacked .impact-monument-stage {
+  height: auto;
+  display: block;
+  padding: 0 clamp(1rem, 4vw, 1.5rem);
+}
+
+.impact-monument--stacked .impact-monument-slides {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.impact-monument--stacked .impact-monument-slide {
+  position: relative;
+  visibility: visible;
+  min-height: 280px;
+}
+
+.impact-monument--stacked .impact-monument-num {
+  font-size: clamp(4.5rem, 22vw, 7rem);
+}
+
+@media (min-width: 901px) {
+  .impact-monument {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-monument-pin {
+    height: auto !important;
+  }
+
+  .impact-monument-stage {
+    position: relative !important;
+  }
+
+  .impact-monument-slide {
+    position: relative !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
